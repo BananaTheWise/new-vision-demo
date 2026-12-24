@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./icons/fleet-logo.png" />
+    <link rel="alternate icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/fleet-logo.png" />
+    <meta name="theme-color" content="#f1f5f9" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Vision · Fleet</title>
+    <script>
+      try {
+        var t = localStorage.getItem('fleet:theme');
+        if (t !== 'light' && t !== 'dark' && t !== 'system') t = 'system';
+        var isDark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.classList.toggle('dark', isDark);
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#090e1a' : '#f1f5f9');
+        var den = localStorage.getItem('fleet:density');
+        if (den === 'compact') root.dataset.density = 'compact';
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-DZ6IBe5y.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/react-DwLNoIh0.js">
+    <link rel="modulepreload" crossorigin href="./assets/map-megeSq_w.js">
+    <link rel="modulepreload" crossorigin href="./assets/db-B8qh9A2z.js">
+    <link rel="modulepreload" crossorigin href="./assets/echarts-BfMN1_1o.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CwMHyXTN.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
